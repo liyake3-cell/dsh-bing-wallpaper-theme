@@ -1,0 +1,28 @@
+{
+  "name": "dsh-bing-wallpaper-theme",
+  "version": "1.0.0",
+  "description": "Sets the DeepSeek Harness conversation background to Bing's wallpaper of the day and refreshes it automatically.",
+  "author": "liyake3 <liyake3@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liyake3-cell/dsh-bing-wallpaper-theme.git"
+  },
+  "type": "module",
+  "keywords": ["dsh", "dsh-plugin", "theme", "wallpaper", "bing", "background"],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "docs", "icon.svg", "README.md", "LICENSE"],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-theme"]
+    }
+  }
+}
